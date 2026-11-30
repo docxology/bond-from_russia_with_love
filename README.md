@@ -145,6 +145,7 @@ here, so this file cannot go stale.
 
 ## Documentation
 
+- [Documentation index](docs/README.md)
 - [`docs/agent_instructions.md`](docs/agent_instructions.md) — operational
   constraints and the verify-before-done checklist
 - [`docs/architecture.md`](docs/architecture.md) — module-by-module design
@@ -152,7 +153,7 @@ here, so this file cannot go stale.
   real-data, positive-controlled testing doctrine
 - [`AGENTS.md`](AGENTS.md) — build/test/verify instructions
 - [`TODO.md`](TODO.md) — remaining work and declared integration points
-- `manuscript/` — the package's paper; all metrics arrive as generated tokens
+- [`docs/manuscript/`](docs/manuscript/README.md) — the package's paper; all metrics arrive as generated tokens
 
 The frozen protocol lives in `vendor/bond-api/` — a copy of the `bond-api`
 repository carried in this tree and wired as a local path dependency in

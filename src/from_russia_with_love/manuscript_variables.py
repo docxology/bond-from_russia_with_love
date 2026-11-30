@@ -1,19 +1,19 @@
 """Manuscript {{TOKEN}} hydration for the LURES package.
 
 Computes every ``{{TOKEN}}`` the manuscript references from
-``manuscript/config.yaml`` plus live, deterministic output of the six pure
+``docs/manuscript/config.yaml`` plus live, deterministic output of the six pure
 engines (entrapment, bait allocation, SIGINT, TDOA direction finding,
 courier scheduling, handoff). Result-derived values are never hand-authored —
 they come from the actual computation so the manuscript cannot drift from the
 code. All scenario constants come from :mod:`~from_russia_with_love.scenario`
 (the single source of truth shared with ``mission.py`` and the figures).
 
-The strict contract: every ``{{TOKEN}}`` appearing in ``manuscript/[0-9]*.md``
+The strict contract: every ``{{TOKEN}}`` appearing in ``docs/manuscript/[0-9]*.md``
 must be present in the dict returned by :func:`generate_variables`. The live
 cross-reference test enforces this.
 
 Second strict contract: **nothing here reads the wall clock.** Every value is a
-function of committed inputs only (``manuscript/config.yaml``, ``scenario.py``,
+function of committed inputs only (``docs/manuscript/config.yaml``, ``scenario.py``,
 the engines, and the interpreter/library versions), so regenerating the token
 map produces byte-identical output. The manuscript's date row comes from the
 committed ``paper.date`` config field, not from ``datetime.now()``.
@@ -61,8 +61,8 @@ __all__ = [
 
 
 def load_mission_config(project_root: Path) -> dict[str, object]:
-    """Load ``manuscript/config.yaml`` as a plain dict (raises on absence)."""
-    config_path = project_root / "manuscript" / "config.yaml"
+    """Load ``docs/manuscript/config.yaml`` as a plain dict (raises on absence)."""
+    config_path = project_root / "docs/manuscript/config.yaml"
     if not config_path.exists():
         raise FileNotFoundError(f"mission config not found at {config_path}")
     with config_path.open("r", encoding="utf-8") as handle:
@@ -71,7 +71,7 @@ def load_mission_config(project_root: Path) -> dict[str, object]:
 
 def _cast_dict(value: object) -> dict[str, object]:
     if not isinstance(value, dict):
-        raise TypeError("manuscript/config.yaml must contain a mapping")
+        raise TypeError("docs/manuscript/config.yaml must contain a mapping")
     return {str(k): v for k, v in value.items()}
 
 
@@ -90,12 +90,12 @@ def manuscript_date(paper: dict[str, object]) -> str:
     rendered into the manuscript, and a clock-derived value there would make
     every regeneration produce different bytes — which would falsify the
     byte-for-byte reproducibility claim in §6. The date is therefore a
-    committed input: edit ``manuscript/config.yaml`` to change it.
+    committed input: edit ``docs/manuscript/config.yaml`` to change it.
     """
     value = paper.get("date")
     if value is None or str(value).strip() == "":
         raise ValueError(
-            "manuscript/config.yaml must declare paper.date (YYYY-MM-DD). The "
+            "docs/manuscript/config.yaml must declare paper.date (YYYY-MM-DD). The "
             "manuscript date is a committed input, not a wall-clock stamp, so "
             "regeneration stays byte-for-byte identical."
         )
@@ -114,7 +114,7 @@ def validate_mission_config(config: dict[str, object]) -> None:
     """Assert the config's ``mission`` block agrees with :mod:`scenario`.
 
     ``scenario.py`` is the single source of truth for every executed number,
-    but ``manuscript/config.yaml`` restates the headline mission parameters so
+    but ``docs/manuscript/config.yaml`` restates the headline mission parameters so
     a reader of the config sees the real scenario. Two copies of a number is
     exactly how documentation drifts, so the copies are checked rather than
     trusted: any disagreement raises ``ValueError`` and fails the manuscript
@@ -133,7 +133,7 @@ def validate_mission_config(config: dict[str, object]) -> None:
         and paper["version"] != PACKAGE_VERSION
     ):
         raise ValueError(
-            f"manuscript/config.yaml paper.version={paper['version']!r} "
+            f"docs/manuscript/config.yaml paper.version={paper['version']!r} "
             f"disagrees with the package version {PACKAGE_VERSION!r}"
         )
     if mission is None:
@@ -158,7 +158,7 @@ def validate_mission_config(config: dict[str, object]) -> None:
     ]
     if mismatches:
         raise ValueError(
-            "manuscript/config.yaml disagrees with scenario.py (the single "
+            "docs/manuscript/config.yaml disagrees with scenario.py (the single "
             "source of truth): " + "; ".join(sorted(mismatches))
         )
 

@@ -15,7 +15,7 @@ this directory. The tree is mirrored to the private remote
 - Deterministic: fixed seeds; no untracked RNG; no wall-clock read anywhere,
   in tracked files or in generated `output/`, so regeneration is byte-for-byte
   identical (`output/` is regenerable and git-ignored). Dates that must appear
-  in the manuscript come from `manuscript/config.yaml` (`paper.date`), never
+  in the manuscript come from `docs/manuscript/config.yaml` (`paper.date`), never
   from `datetime.now()`.
 - Thin orchestrators in `scripts/`; business logic in `src/`.
 - Type hints and docstrings on every public function. `ruff check`,
@@ -32,7 +32,7 @@ this directory. The tree is mirrored to the private remote
 
 Scenario constants live ONLY in `scenario.py`, the single source of truth
 shared by `mission.py`, `manuscript_variables.py` and the figure generators.
-Never duplicate a mission metric in two places. `manuscript/config.yaml`
+Never duplicate a mission metric in two places. `docs/manuscript/config.yaml`
 restates the headline parameters for human readers, and
 `validate_mission_config()` fails the manuscript build if the restatement ever
 disagrees — so if you change a constant in `scenario.py`, mirror it in the
@@ -68,10 +68,10 @@ mission outcome is not a success.
 
 ## Manuscript tokens
 
-Every token referenced in `manuscript/[0-9]*.md` is computed by
+Every token referenced in `docs/manuscript/[0-9]*.md` is computed by
 `generate_variables()` in `src/from_russia_with_love/manuscript_variables.py`
 from `scenario.py` plus live engine output. Paper metadata (title, authors,
-keywords) comes from `manuscript/config.yaml`.
+keywords) comes from `docs/manuscript/config.yaml`.
 
 **Never hand-author a metric in prose.** To report a new number: add it to
 `generate_variables()`, then reference the token from the section. The live

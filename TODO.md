@@ -222,13 +222,13 @@ output of `uv run python scripts/run_mission.py brief`.
   cannot detect a novel misattribution phrased differently. A citation's
   correctness is not machine-checkable and the gate does not claim to prove it.
 - **The bite-probability surface is a modelling choice, not a calibrated
-  probability.** The audit forced this claim to be softened: `manuscript/07`
+  probability.** The audit forced this claim to be softened: `docs/manuscript/07_scope_and_related_work.md`
   now states plainly that the bounded logistic is "not an empirically fitted
   model of anything, and its parameters are not calibrated against data". Only
   the *naming* of its steepness constant remains open (C3); the calibration
   question is settled — there is none, and the manuscript says so.
 - **The XOR keystream cipher is pedagogical.** It derives from a seeded PRNG
-  and is unsuitable as cryptography (`manuscript/07`, `sigint.py` module
+  and is unsuitable as cryptography (`docs/manuscript/07_scope_and_related_work.md`, `sigint.py` module
   docstring). Nothing in this package is a security claim.
 - **`courier_schedule.schedule_handoffs` is a heuristic and is not optimal.**
   Maximising completed meets with release times and deadlines

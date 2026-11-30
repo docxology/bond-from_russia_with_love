@@ -1,7 +1,7 @@
 """Bind the four declarative registries to live code so they cannot drift.
 
 ``experiment_plan.yaml``, ``data/claim_ledger.yaml``, ``domain_profile.yaml``
-and ``manuscript/layer_contract.yaml`` are human-readable restatements of
+and ``docs/manuscript/layer_contract.yaml`` are human-readable restatements of
 ``scenario.py`` and the engine modules. They used to be read by nothing. Each
 is now consumed by a test that fails on drift (the model to follow is
 ``validate_mission_config``, positive-controlled for scenario data) — TODO V2.
@@ -102,7 +102,7 @@ def test_domain_profile_matches_the_package_shape() -> None:
 
 def test_layer_contract_files_exist_and_stay_pure() -> None:
     """The layer contract's file lists must match the tree and its rules."""
-    contract = _load("manuscript/layer_contract.yaml")
+    contract = _load("docs/manuscript/layer_contract.yaml")
     pure = contract["layers"]["pure_core"]["files"]
     assert pure, "layer contract's pure_core list is empty — not binding"
     for relative in pure:

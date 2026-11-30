@@ -1,7 +1,7 @@
 # Manuscript directory — LURES (From Russia with Love, 1963)
 
 Mission codename **LURES**. Agent-facing rules for this package live in
-[`../docs/agent_instructions.md`](../docs/agent_instructions.md); this file
+[`../agent_instructions.md`](../agent_instructions.md); this file
 covers manuscript-specific editing.
 
 ## Token protocol

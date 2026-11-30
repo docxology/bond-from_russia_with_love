@@ -42,8 +42,8 @@ def test_config_missing_raises(tmp_path: Path) -> None:
 
 
 def test_config_non_mapping_raises(tmp_path: Path) -> None:
-    (tmp_path / "manuscript").mkdir(parents=True)
-    (tmp_path / "manuscript" / "config.yaml").write_text(
+    (tmp_path / "docs" / "manuscript").mkdir(parents=True)
+    (tmp_path / "docs/manuscript/config.yaml").write_text(
         "just a string\n", encoding="utf-8"
     )
     with pytest.raises(TypeError):
@@ -93,7 +93,7 @@ def test_manuscript_date_missing_is_rejected(bad: dict[str, object]) -> None:
 
 def test_variables_keywords_fallback_branch(tmp_path: Path) -> None:
     # A config whose `keywords` is not a list exercises the empty-list branch.
-    manuscript = tmp_path / "manuscript"
+    manuscript = tmp_path / "docs" / "manuscript"
     manuscript.mkdir(parents=True)
     (manuscript / "config.yaml").write_text(
         'paper:\n  title: T\n  version: 0.1.0\n  date: "2026-01-01"\n'
@@ -132,7 +132,7 @@ def test_validate_mission_config_rejects_version_drift(tmp_path: Path) -> None:
     same ``__version__``; a drifted config copy must fail the manuscript build
     rather than quietly report a stale version.
     """
-    manuscript = tmp_path / "manuscript"
+    manuscript = tmp_path / "docs" / "manuscript"
     manuscript.mkdir(parents=True)
     (manuscript / "config.yaml").write_text(
         'paper:\n  title: T\n  version: 9.9.9\n  date: "2026-01-01"\n',
@@ -167,7 +167,7 @@ def test_config_mission_block_must_be_a_mapping() -> None:
 
 def test_generate_variables_rejects_drifted_config(tmp_path: Path) -> None:
     """The drift guard is wired into the manuscript build, not just callable."""
-    manuscript = tmp_path / "manuscript"
+    manuscript = tmp_path / "docs" / "manuscript"
     manuscript.mkdir(parents=True)
     (manuscript / "config.yaml").write_text(
         "paper:\n  title: T\n  version: 0.1.0\nmission:\n  seed: 999\n",
@@ -225,7 +225,7 @@ def test_introduction_engine_list_length_matches_the_engine_count() -> None:
     list can drift apart silently (which is exactly how the reused
     objective-count token went unnoticed).
     """
-    text = (PROJECT_ROOT / "manuscript" / "01_introduction.md").read_text(
+    text = (PROJECT_ROOT / "docs/manuscript/01_introduction.md").read_text(
         encoding="utf-8"
     )
     numbered = re.findall(r"(?m)^(\d+)\. ", text)
@@ -311,9 +311,9 @@ def test_new_scenario_tokens_match_the_source_of_truth(
 
 _ATTRIBUTION_SOURCES = (
     "README.md",
-    "manuscript/02_methodology.md",
-    "manuscript/07_scope_and_related_work.md",
-    "manuscript/99_references.md",
+    "docs/manuscript/02_methodology.md",
+    "docs/manuscript/07_scope_and_related_work.md",
+    "docs/manuscript/99_references.md",
     "src/from_russia_with_love/direction_finding.py",
 )
 
@@ -405,13 +405,16 @@ def test_the_corrected_attribution_is_not_flagged() -> None:
 
 def test_implemented_solver_cites_the_iterative_estimator() -> None:
     """The corrected citation must actually be present, not merely un-wrong."""
-    bib = (PROJECT_ROOT / "manuscript" / "references.bib").read_text(encoding="utf-8")
+    bib = (PROJECT_ROOT / "docs/manuscript/references.bib").read_text(encoding="utf-8")
     assert "foy1976position" in bib
     assert "torrieri1984statistical" in bib
-    for relative in ("manuscript/02_methodology.md", "manuscript/99_references.md"):
+    for relative in (
+        "docs/manuscript/02_methodology.md",
+        "docs/manuscript/99_references.md",
+    ):
         text = (PROJECT_ROOT / relative).read_text(encoding="utf-8")
         assert "foy1976position" in text, relative
-    scope = (PROJECT_ROOT / "manuscript" / "07_scope_and_related_work.md").read_text(
+    scope = (PROJECT_ROOT / "docs/manuscript/07_scope_and_related_work.md").read_text(
         encoding="utf-8"
     )
     assert "foy1976position" in scope
@@ -420,11 +423,11 @@ def test_implemented_solver_cites_the_iterative_estimator() -> None:
 
 def test_every_cited_bib_key_exists() -> None:
     """Citations in the manuscript must resolve to real bib entries."""
-    bib = (PROJECT_ROOT / "manuscript" / "references.bib").read_text(encoding="utf-8")
+    bib = (PROJECT_ROOT / "docs/manuscript/references.bib").read_text(encoding="utf-8")
     defined = set(re.findall(r"@\w+\{([A-Za-z0-9_]+),", bib))
     assert defined, "no bib entries parsed — the check would be vacuous"
     cited: set[str] = set()
-    for section in sorted(PROJECT_ROOT.glob("manuscript/[0-9]*.md")):
+    for section in sorted(PROJECT_ROOT.glob("docs/manuscript/[0-9]*.md")):
         cited.update(
             re.findall(
                 r"[\[(;]\s*@([A-Za-z][A-Za-z0-9_]*)",
@@ -469,7 +472,7 @@ def test_all_manuscript_tokens_are_generated(variables: dict[str, object]) -> No
     """Live gate: every {{TOKEN}} in numbered prose sections must be generated."""
     token_pattern = re.compile(r"\{\{\s*([A-Z0-9_]+)\s*\}\}")
     referenced: set[str] = set()
-    for section in sorted(PROJECT_ROOT.glob("manuscript/[0-9]*.md")):
+    for section in sorted(PROJECT_ROOT.glob("docs/manuscript/[0-9]*.md")):
         text = section.read_text(encoding="utf-8")
         referenced.update(token_pattern.findall(text))
     missing = sorted(tok for tok in referenced if tok not in variables)
