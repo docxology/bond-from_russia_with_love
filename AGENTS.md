@@ -33,7 +33,7 @@ before touching `tests/`.
 - `ruff check`, `ruff format --check` and `mypy` clean on `src/` and `scripts/`.
 - Manuscript metrics arrive as generated tokens from
   `src/from_russia_with_love/manuscript_variables.py`, never hand-authored in
-  prose. Paper metadata comes from `manuscript/config.yaml`.
+  prose. Paper metadata comes from `docs/manuscript/config.yaml`.
 - README / AGENTS / TODO describe THIS package as it currently is.
 
 ## Build
@@ -99,7 +99,7 @@ git status                               # clean after your commit
 | `scripts/` | Thin orchestrators only |
 
 Every mission constant lives in `scenario.py` and nowhere else.
-`manuscript/config.yaml` restates the headline parameters for human readers,
+`docs/manuscript/config.yaml` restates the headline parameters for human readers,
 and `validate_mission_config()` fails the manuscript build if the two
 disagree — change `scenario.py` first, then mirror it.
 

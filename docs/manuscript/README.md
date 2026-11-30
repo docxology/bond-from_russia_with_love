@@ -1,4 +1,4 @@
-# manuscript/ — LURES (From Russia with Love, 1963)
+# docs/manuscript/ — LURES (From Russia with Love, 1963)
 
 Mission codename **LURES**. Numbered sections use `{{TOKEN}}` placeholders
 hydrated from `src/from_russia_with_love/manuscript_variables.py` (see

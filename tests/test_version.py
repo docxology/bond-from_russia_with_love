@@ -5,7 +5,7 @@ The package version lives in ``src/from_russia_with_love/__init__.py`` as
 ``manuscript_variables.py``'s ``PACKAGE_VERSION``, and the manuscript's
 ``{{BOND_VERSION}}`` token all read it. The declarative copies
 (``pyproject.toml``, ``CITATION.cff``, ``codemeta.json``, ``.zenodo.json``,
-``manuscript/config.yaml``) are checked here so bumping one without the others
+``docs/manuscript/config.yaml``) are checked here so bumping one without the others
 fails the suite (TODO C2).
 """
 
@@ -38,7 +38,7 @@ def test_declarative_version_copies_agree_with_package_version() -> None:
         "CITATION.cff": PROJECT_ROOT / "CITATION.cff",
         "codemeta.json": PROJECT_ROOT / "codemeta.json",
         ".zenodo.json": PROJECT_ROOT / ".zenodo.json",
-        "manuscript/config.yaml": PROJECT_ROOT / "manuscript" / "config.yaml",
+        "docs/manuscript/config.yaml": PROJECT_ROOT / "docs/manuscript/config.yaml",
     }
     for name, path in copies.items():
         assert path.is_file(), f"declarative version copy missing: {name}"
