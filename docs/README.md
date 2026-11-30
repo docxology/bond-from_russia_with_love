@@ -34,6 +34,6 @@ the working detail.
   `mission.py` adapter, token generation, and two figure generators.
 - The pure core imports no `bond_api` and no infrastructure; a test enforces
   this by reading each module's source.
-- Every mission constant lives in `scenario.py`, and `manuscript/config.yaml`
+- Every mission constant lives in `scenario.py`, and [`docs/manuscript/config.yaml`](manuscript/config.yaml)
   is checked against it at manuscript-build time.
 - Coverage floor is 90% line-and-branch on `src/`; zero mock framework usage.

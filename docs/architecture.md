@@ -138,7 +138,7 @@ terminal outcome (`ABORT`), not an exception; calling `confirm` outside
 `generate_variables(project_root)` runs all six engines and returns the full
 token map. Result-derived values are computed, never hand-authored.
 `validate_mission_config()` compares the `mission` block of
-`manuscript/config.yaml` against `scenario.py` and raises on any disagreement,
+`docs/manuscript/config.yaml` against `scenario.py` and raises on any disagreement,
 so the human-readable restatement of the parameters cannot drift.
 
 ## How `mission.py` implements the frozen `MissionProvider`

@@ -15,7 +15,7 @@
   anywhere**, not in tracked files and not in generated `output/`.
   `tests/test_regeneration_determinism.py` runs the generator twice and compares bytes.
 - **Manuscript metrics arrive as generated tokens** from `manuscript_variables.py`; paper metadata
-  comes from `manuscript/config.yaml`. Double-brace only: a single-brace `{TOKEN}` does not substitute.
+  comes from `docs/manuscript/config.yaml`. Double-brace only: a single-brace `{TOKEN}` does not substitute.
 - **Coverage floor 90% line and branch on `src/`**; `ruff check`, `ruff format --check` and `mypy`
   clean on `src/` and `scripts/`.
 - **Publishing state as observed**: `origin` is
