@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  UV_PYTHON: "3.12"
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sync dependencies
+        run: uv sync --extra dev
+
+      - name: Lint and format
+        run: |
+          uv run ruff check src/ scripts/ tests/
+          uv run ruff format --check src/ scripts/ tests/
+
+      - name: Type check
+        run: uv run mypy src/ scripts/
+
+      - name: Tests and coverage
+        run: uv run pytest tests/ --cov=src --cov-fail-under=90
+
+      - name: Preflight
+        run: uv run python scripts/00_preflight.py
+
+      - name: Guard against template leftovers
+        run: |
+          if grep -rn --exclude-dir=.git --exclude-dir=.venv --exclude-dir=output \
+            "template[_]code_project" .; then
+            echo "template lineage string found" >&2
+            exit 1
+          fi

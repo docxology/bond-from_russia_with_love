@@ -71,7 +71,7 @@ file from a run you actually performed — never hand-edit the numbers.
 uv run python scripts/00_preflight.py                       # protocol sanity
 uv run python scripts/run_mission.py brief                  # single phase
 uv run python scripts/run_mission.py run "<goal>"           # full five-stage flow
-uv run python scripts/z_generate_manuscript_variables.py    # tokens + figures
+uv run python scripts/z_generate_manuscript_variables.py    # tokens + sections + figures
 ```
 
 Exit code is 0 iff the phase succeeded. `output/` is regenerable and

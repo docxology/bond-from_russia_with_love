@@ -19,7 +19,7 @@ src/from_russia_with_love/
 scripts/
   run_mission.py                      phase CLI (brief/recon/plan/execute/debrief/run)
   00_preflight.py                     protocol + pure-core sanity check
-  z_generate_manuscript_variables.py  writes output/data + both figures
+  z_generate_manuscript_variables.py  writes output/data + output/manuscript + figures
 ```
 
 ## Module by module

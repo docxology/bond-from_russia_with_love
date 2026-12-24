@@ -5,12 +5,12 @@ actual run of the commands in the last column.
 
 | Metric | Value | Measured by |
 |---|---|---|
-| Tests passing | 174 | `uv run pytest tests/ --cov=src --cov-fail-under=90` |
+| Tests passing | 175 | `uv run pytest tests/ --cov=src --cov-fail-under=90` |
 | Tests failing / skipped | 0 / 0 | same run |
 | src line+branch coverage | 99.48% | same run |
 | Coverage gate | >=90% (`--cov-fail-under=90`) | pyproject `fail_under` |
 | Uncovered statements in `src/` | 2 (+3 partial branches) | same run |
-| Lint | 1 finding — `tests/test_manuscript_variables.py:338` E501 | `uv run ruff check src/ scripts/ tests/` |
+| Lint | clean | `uv run ruff check src/ scripts/ tests/` |
 | Format | clean (36 files) | `uv run ruff format --check src/ scripts/ tests/` |
 | Types | clean (17 source files) | `uv run mypy src/ scripts/` |
 | Mock framework usage | none | `rg -n -e MagicMock -e 'unittest\.mock' -e 'mocker\.patch' . --glob '*.py'` (0 hits) |
@@ -33,4 +33,4 @@ The `bait_allocation._index` insertion-index fallback that was previously
 unreachable (and listed here) is gone: round 2 (C4) removed `_index` by
 sorting indices instead of records, so `bait_allocation.py` is now 100%.
 
-Last measured: Python 3.14.9, numpy 2.5.1, darwin.
+Last measured: Python 3.15.2, numpy 2.5.1, darwin.

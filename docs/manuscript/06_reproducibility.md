@@ -34,9 +34,9 @@ uv sync --extra dev
 uv run python scripts/z_generate_manuscript_variables.py
 ```
 
-That writes `output/data/manuscript_variables.json` and re-renders both
-figures. `output/` is disposable and git-ignored; nothing in it is ever
-hand-edited.
+That writes `output/data/manuscript_variables.json`, the token-resolved
+sections under `output/manuscript/`, and re-renders both figures. `output/` is
+disposable and git-ignored; nothing in it is ever hand-edited.
 
 ## Verification Gates
 
@@ -60,3 +60,4 @@ to fail.
 | LURE surface figure | `output/figures/lure_surface.png` |
 | TDOA geometry figure | `output/figures/tdoa_geometry.png` |
 | Manuscript variable map | `output/data/manuscript_variables.json` |
+| Resolved manuscript sections | `output/manuscript/NN_*.md` |

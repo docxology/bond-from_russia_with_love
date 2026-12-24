@@ -82,7 +82,8 @@ replaced rather than kept as decoration.
   blocking, oversized instances) with genuine inputs.
 - Subprocess smoke tests execute the thin CLIs with `sys.executable` and assert
   real exit codes and real artifacts on disk
-  (`output/data/manuscript_variables.json`, both figure PNGs).
+  (`output/data/manuscript_variables.json`, `output/manuscript/`, both figure
+  PNGs).
 - A live cross-reference test scans every numbered manuscript section for token
   references and fails if any is not produced by `generate_variables()`. This
   is the gate that keeps the prose bound to the code, and it fires in practice

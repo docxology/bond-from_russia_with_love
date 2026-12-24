@@ -233,7 +233,7 @@ def segment_bursts(
                 start = None
                 silence = 0
     if start is not None:
-        bursts.append((start, len(arr)))
+        bursts.append((start, len(arr) - silence))
     return tuple(bursts)
 
 

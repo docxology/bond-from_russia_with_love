@@ -19,7 +19,7 @@ the end of this file); the residual limitations it named are recorded under
 **Genuinely open: E2–E4** — suite integration blocked on the sibling
 `bond-utilities`, `bond-coordinator` and `bond-cli`/`bond-ops` packages; their
 specs are under *Extension* below. Everything else in this section — correctness
-C1–C5, verification V1–V3, documentation D1 and extension E1 — is **closed**:
+C1–C5, verification V1–V4, documentation D1 and extension E1 — is **closed**:
 each fix and its evidence is recorded in the round-2 ledger at the end of this
 file. The text below is kept as the audit record of what was found on
 2026-08-05, not as pending work; its `file.py:line` references are as of that
@@ -141,7 +141,7 @@ on mission literals not sourced from `scenario`.
 *Demonstrate:* reintroduce any C1 literal, then `uv run pytest tests/ -v` →
 fails.
 
-**V4 — the lint gate is red at this head, and the ledger called it clean.**
+**V4 — the lint gate is red at this head, and the ledger called it clean (RESOLVED 2026-12-23).**
 Measured 2026-11-04 with the lock's own ruff (0.16.1), on a clean copy of the
 live head and again on the vendored branch tip: `uv run ruff check src/ scripts/
 tests/` → `tests/test_manuscript_variables.py:338:89: E501 Line too long (92 >
@@ -266,7 +266,7 @@ being pinned here, so this block cannot go stale.
 ```bash
 uv sync --extra dev                                    # dev tools; bond-api is vendored in the tree
 uv run pytest tests/ --cov=src --cov-fail-under=90     # all pass, >=90% coverage
-uv run ruff check src/ scripts/ tests/                 # 1 finding at this head (V4)
+uv run ruff check src/ scripts/ tests/                 # clean
 uv run ruff format --check src/ scripts/ tests/        # clean
 uv run mypy src/ scripts/                              # clean
 uv run python scripts/00_preflight.py                  # preflight PASS
@@ -277,7 +277,7 @@ git status                                             # clean after your commit
 Regenerating artifacts (never hand-edit them):
 
 ```bash
-uv run python scripts/z_generate_manuscript_variables.py   # output/data + both figures
+uv run python scripts/z_generate_manuscript_variables.py   # output/{data,manuscript,figures}
 ```
 
 `docs/_generated/COUNTS.md` records the measured test count and coverage.

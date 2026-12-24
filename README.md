@@ -123,7 +123,7 @@ uv sync --extra dev            # dev tools; bond-api is vendored in the tree
 uv run pytest tests/ --cov=src --cov-fail-under=90
 uv run python scripts/00_preflight.py
 uv run python scripts/run_mission.py run "assess the LURES cover posture"
-uv run python scripts/z_generate_manuscript_variables.py  # -> output/data + figures
+uv run python scripts/z_generate_manuscript_variables.py  # -> output/{data,manuscript,figures}
 ```
 
 ## Gates
