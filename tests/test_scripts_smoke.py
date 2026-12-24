@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -85,3 +86,21 @@ def test_generate_manuscript_variables() -> None:
     sections = sorted(manuscript_dir.glob("[0-9][0-9]_*.md"))
     assert len(sections) == 9
     assert all("{{" not in section.read_text(encoding="utf-8") for section in sections)
+
+
+def test_manuscript_figure_links_resolve() -> None:
+    """Every Markdown image target must resolve from its generated section."""
+    result = _run("z_generate_manuscript_variables.py")
+    assert result.returncode == 0, result.stderr
+    image_pattern = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
+    checked = 0
+    for directory in (
+        PROJECT_ROOT / "output" / "manuscript",
+        PROJECT_ROOT / "docs" / "manuscript",
+    ):
+        for section in sorted(directory.glob("[0-9][0-9]_*.md")):
+            for target in image_pattern.findall(section.read_text(encoding="utf-8")):
+                path = (section.parent / target).resolve()
+                assert path.is_file(), f"{section}: broken image link {target}"
+                checked += 1
+    assert checked == 4, f"expected two figure links in each tree, checked {checked}"

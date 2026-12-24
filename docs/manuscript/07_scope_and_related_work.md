@@ -33,8 +33,9 @@ rather than implying that a deterministic single number is a confident one:
   reports both the realised estimate error and the Cramér–Rao lower bound
   (`{{LURES_TDOA_CRLB}}`) for the same geometry and timing noise. The CRLB is a
   bound on achievable *variance*, so a single seeded realisation can land on
-  either side of it (the canonical realisation lands below it,
-  `{{LURES_TDOA_ERROR_ABOVE_CRLB}}`); a degenerate array has an infinite bound.
+  either side of it (the canonical realisation lands
+  **{{LURES_TDOA_CRLB_RELATION}}** it); a degenerate array has an infinite
+  bound.
   The numbers are generated, not fitted, to a particular noise draw.
 - **The seeding fixes the realisation, not the distribution.** Every quantity
   that is stochastic under the model — the SIGINT capture noise, the TDOA

@@ -331,7 +331,7 @@ def generate_variables(
         "LURES_TDOA_ERROR": f"{tdoa_error:.3f}",
         "LURES_TDOA_ERROR_SPACINGS": f"{tdoa_error / site_spacing:.4f}",
         "LURES_TDOA_CRLB": f"{crlb:.4f}",
-        "LURES_TDOA_ERROR_ABOVE_CRLB": str(bool(tdoa_error > crlb)),
+        "LURES_TDOA_CRLB_RELATION": "above" if tdoa_error > crlb else "below",
         "LURES_TDOA_ITERATIONS": estimate.iterations,
         "LURES_TDOA_CONVERGED": str(bool(estimate.converged)),
         "LURES_SCHEDULE_COUNT": schedule.scheduled_count,

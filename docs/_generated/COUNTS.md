@@ -5,7 +5,7 @@ actual run of the commands in the last column.
 
 | Metric | Value | Measured by |
 |---|---|---|
-| Tests passing | 175 | `uv run pytest tests/ --cov=src --cov-fail-under=90` |
+| Tests passing | 179 | `uv run pytest tests/ --cov=src --cov-fail-under=90` |
 | Tests failing / skipped | 0 / 0 | same run |
 | src line+branch coverage | 99.48% | same run |
 | Coverage gate | >=90% (`--cov-fail-under=90`) | pyproject `fail_under` |
@@ -23,9 +23,9 @@ actual run of the commands in the last column.
 All remaining uncovered statements are defensive branches that the public API
 cannot reach, documented rather than forced with artificial inputs:
 
-- `direction_finding.py:183` — the non-finite step guard inside the
+- `direction_finding.py:184` — the non-finite step guard inside the
   Gauss–Newton loop.
-- `direction_finding.py:317` and branch `176->191` — the coincident
+- `direction_finding.py:318` and branch `177->192` — the coincident
   receiver/transmitter Jacobian guard and the singular normal-equation solve
   fall-through.
 

@@ -2,15 +2,16 @@
 
 ``experiment_plan.yaml``, ``data/claim_ledger.yaml``, ``domain_profile.yaml``
 and ``docs/manuscript/layer_contract.yaml`` are human-readable restatements of
-``scenario.py`` and the engine modules. They used to be read by nothing. Each
-is now consumed by a test that fails on drift (the model to follow is
-``validate_mission_config``, positive-controlled for scenario data) — TODO V2.
+``scenario.py`` and the engine modules. Each comparison lives in a helper that
+both the real test and a positive control call, so emptying a comparison makes
+its control fail rather than leaving the suite green by construction.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 import yaml
 
 from from_russia_with_love import scenario
@@ -26,9 +27,8 @@ def _load(relative: str) -> dict:
     return loaded
 
 
-def test_experiment_plan_agrees_with_scenario() -> None:
-    """The experiment plan restates the scenario; it must not disagree."""
-    plan = _load("experiment_plan.yaml")
+def _assert_experiment_plan_matches_scenario(plan: dict) -> None:
+    """Compare a loaded experiment plan against the live scenario."""
     assert plan["mission"]["codename"] == "LURES"
     assert plan["mission"]["seed"] == scenario.SEED
 
@@ -64,29 +64,8 @@ def test_experiment_plan_agrees_with_scenario() -> None:
     assert "handoff_state == handoff" in metrics
 
 
-def test_experiment_plan_drift_positive_control() -> None:
-    """The gate must be able to fail (it is not green by construction)."""
-    plan = _load("experiment_plan.yaml")
-    drifted_seed = dict(plan["mission"])
-    drifted_seed["seed"] = scenario.SEED + 1
-    assert drifted_seed["seed"] != scenario.SEED
-
-
-def test_claim_ledger_tokens_exist_in_generated_variables() -> None:
-    """Every token the claim ledger names must actually be produced live."""
-    ledger = _load("data/claim_ledger.yaml")
-    variables = generate_variables(PROJECT_ROOT)
-    claims = ledger.get("claims", [])
-    assert claims, "claim ledger is empty — the check would be vacuous"
-    missing = [
-        claim["token"] for claim in claims if claim.get("token") not in variables
-    ]
-    assert not missing, f"claim ledger names tokens not generated: {missing}"
-
-
-def test_domain_profile_matches_the_package_shape() -> None:
-    """The domain profile's concept count and gates track the real package."""
-    profile = _load("domain_profile.yaml")
+def _assert_domain_profile_matches_package(profile: dict) -> None:
+    """Compare a loaded domain profile against the real package shape."""
     concepts = profile["mission"]["concepts"]
     assert concepts, "domain profile lists no concepts"
     assert len(concepts) == len(scenario.ENGINES)
@@ -100,9 +79,8 @@ def test_domain_profile_matches_the_package_shape() -> None:
     assert all(str(a).startswith("output/") for a in artifacts)
 
 
-def test_layer_contract_files_exist_and_stay_pure() -> None:
-    """The layer contract's file lists must match the tree and its rules."""
-    contract = _load("docs/manuscript/layer_contract.yaml")
+def _assert_layer_contract_matches_tree(contract: dict) -> None:
+    """Compare a loaded layer contract against the files on disk."""
     pure = contract["layers"]["pure_core"]["files"]
     assert pure, "layer contract's pure_core list is empty — not binding"
     for relative in pure:
@@ -120,3 +98,56 @@ def test_layer_contract_files_exist_and_stay_pure() -> None:
     relative_test = enforced.split("::")[0]  # e.g. "tests/test_mission.py"
     assert (PROJECT_ROOT / relative_test).is_file()
     assert (PROJECT_ROOT / "src" / "from_russia_with_love").is_dir()
+
+
+def test_experiment_plan_agrees_with_scenario() -> None:
+    """The experiment plan restates the scenario; it must not disagree."""
+    _assert_experiment_plan_matches_scenario(_load("experiment_plan.yaml"))
+
+
+def test_experiment_plan_drift_positive_control() -> None:
+    """The gate must be able to fail (it is not green by construction)."""
+    plan = _load("experiment_plan.yaml")
+    plan["mission"]["seed"] = scenario.SEED + 1
+    with pytest.raises(AssertionError):
+        _assert_experiment_plan_matches_scenario(plan)
+
+
+def test_claim_ledger_tokens_exist_in_generated_variables() -> None:
+    """Every token the claim ledger names must actually be produced live."""
+    ledger = _load("data/claim_ledger.yaml")
+    variables = generate_variables(PROJECT_ROOT)
+    claims = ledger.get("claims", [])
+    assert claims, "claim ledger is empty — the check would be vacuous"
+    missing = [
+        claim["token"] for claim in claims if claim.get("token") not in variables
+    ]
+    assert not missing, f"claim ledger names tokens not generated: {missing}"
+
+
+def test_domain_profile_matches_the_package_shape() -> None:
+    """The domain profile's concept count and gates track the real package."""
+    _assert_domain_profile_matches_package(_load("domain_profile.yaml"))
+
+
+def test_domain_profile_drift_positive_control() -> None:
+    """The domain-profile gate fails when a restated value drifts."""
+    profile = _load("domain_profile.yaml")
+    profile["mission"]["codename"] = "STALE"
+    with pytest.raises(AssertionError):
+        _assert_domain_profile_matches_package(profile)
+
+
+def test_layer_contract_files_exist_and_stay_pure() -> None:
+    """The layer contract's file lists must match the tree and its rules."""
+    _assert_layer_contract_matches_tree(_load("docs/manuscript/layer_contract.yaml"))
+
+
+def test_layer_contract_drift_positive_control() -> None:
+    """The layer-contract gate fails when an impure module is listed as pure."""
+    contract = _load("docs/manuscript/layer_contract.yaml")
+    contract["layers"]["pure_core"]["files"].append(
+        "src/from_russia_with_love/mission.py"
+    )
+    with pytest.raises(AssertionError):
+        _assert_layer_contract_matches_tree(contract)

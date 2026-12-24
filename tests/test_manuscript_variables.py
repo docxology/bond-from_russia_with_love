@@ -465,7 +465,10 @@ def test_crlb_tokens_are_live_positive_bounds(variables: dict[str, object]) -> N
     crlb = float(str(variables["LURES_TDOA_CRLB"]))
     assert math.isfinite(crlb)
     assert crlb > 0.0
-    assert variables["LURES_TDOA_ERROR_ABOVE_CRLB"] in ("True", "False")
+    assert variables["LURES_TDOA_CRLB_RELATION"] in ("above", "below")
+    error = float(str(variables["LURES_TDOA_ERROR"]))
+    expected = "above" if error > crlb else "below"
+    assert variables["LURES_TDOA_CRLB_RELATION"] == expected
     # The bound is a coordinate-unit RMS; the site-spacing scale is larger.
     assert crlb < float(str(variables["LURES_TDOA_SITE_SPACING"]))
 
