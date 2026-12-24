@@ -125,8 +125,9 @@ def tdoa_measurements(
 ) -> tuple[tuple[tuple[int, int], ...], tuple[float, ...]]:
     """Measure TDOAs of ``transmitter`` at the receivers, with seeded noise.
 
-    ``seed == 0`` gives noise-free (exact) measurements. ``noise_std`` is the
-    standard deviation of the Gaussian timing error in seconds.
+    ``seed == 0`` gives noise-free (exact) measurements regardless of
+    ``noise_std``, matching the package-wide seed-0 convention. A non-zero
+    seed draws Gaussian timing error with standard deviation ``noise_std``.
     """
     if len(receivers) < _MIN_RECEIVERS:
         raise ValueError(f"at least {_MIN_RECEIVERS} receivers are required")
@@ -135,7 +136,7 @@ def tdoa_measurements(
     if noise_std < 0.0:
         raise ValueError("noise_std must be >= 0")
     pairs, values = _pair_tdoa(transmitter, receivers, speed)
-    if noise_std == 0.0:
+    if noise_std == 0.0 or seed == 0:
         return pairs, values
     folded = (seed * 0x9E3779B1) & 0xFFFFFFFF
     rng = np.random.default_rng(folded)

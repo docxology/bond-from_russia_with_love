@@ -54,6 +54,21 @@ def test_tdoa_noise_free_pairs() -> None:
     assert isinstance(tdoa, tuple)
 
 
+def test_tdoa_seed_zero_is_noise_free() -> None:
+    """Seed 0 means exact, regardless of the requested noise level."""
+    _, exact = tdoa_measurements(
+        TDOA_RECEIVERS, TDOA_TRANSMITTER, noise_std=0.0, seed=0
+    )
+    _, seeded = tdoa_measurements(
+        TDOA_RECEIVERS, TDOA_TRANSMITTER, noise_std=0.1, seed=0
+    )
+    assert seeded == exact
+    _, noisy = tdoa_measurements(
+        TDOA_RECEIVERS, TDOA_TRANSMITTER, noise_std=0.1, seed=1
+    )
+    assert noisy != exact
+
+
 def test_tdoa_deterministic_noise() -> None:
     a = tdoa_measurements(TDOA_RECEIVERS, TDOA_TRANSMITTER, noise_std=0.1, seed=11)
     b = tdoa_measurements(TDOA_RECEIVERS, TDOA_TRANSMITTER, noise_std=0.1, seed=11)

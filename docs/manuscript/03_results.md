@@ -61,7 +61,7 @@ profit-density pick blocks the optimal one — the exact allocation reaches
 solver merely greedy in disguise, this gap would collapse to zero, and the
 test suite pins it.
 
-![LURE surface: bite probability vs. lure strength and target susceptibility.](output/figures/lure_surface.png){#fig:lure_surface}
+![LURE surface: bite probability vs. lure strength and target susceptibility.](../../output/figures/lure_surface.png){#fig:lure_surface}
 
 ## 3.2 SIGINT interception
 
@@ -99,14 +99,14 @@ the true transmitter position (see `direction_finding.py::crlb_error`). For
 the canonical array and `{{LURES_TDOA_NOISE_STD}}` s timing noise, that bound
 is **{{LURES_TDOA_CRLB}}** coordinate units. The realised Gauss–Newton estimate
 achieved an error of **{{LURES_TDOA_ERROR}}**, which is
-**{{LURES_TDOA_ERROR_ABOVE_CRLB}}** above that bound. This is honest
+**{{LURES_TDOA_CRLB_RELATION}}** that bound. This is honest
 uncertainty quantification rather than a single point claim: the CRLB is a
 bound on achievable *variance* across draws, so one particular noise
 realisation may land on either side of it (as it does here), and a degenerate
 array with no finite accuracy has an infinite bound rather than a fabricated
 confidence.
 
-![TDOA geometry: intercept sites, true transmitter, and estimate.](output/figures/tdoa_geometry.png){#fig:tdoa_geometry}
+![TDOA geometry: intercept sites, true transmitter, and estimate.](../../output/figures/tdoa_geometry.png){#fig:tdoa_geometry}
 
 ## 3.4 Handoff scheduling
 
