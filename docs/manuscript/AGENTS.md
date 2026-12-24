@@ -10,7 +10,7 @@ covers manuscript-specific editing.
   double-brace syntax. Never hand-author a metric in prose.
 - Pipeline: `scripts/z_generate_manuscript_variables.py` →
   `src/from_russia_with_love/manuscript_variables.py::generate_variables()` →
-  `output/data/manuscript_variables.json` + both figures.
+  `output/data/manuscript_variables.json` + `output/manuscript/` + both figures.
 - Adding a token: add it to the `generate_variables()` dict, add an assertion
   in `tests/test_manuscript_variables.py`, then reference it in a numbered
   section. The live cross-reference test

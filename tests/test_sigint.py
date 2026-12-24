@@ -169,6 +169,20 @@ def test_segment_bursts_min_gap_merges() -> None:
     assert segment_bursts(envelope, 0.5, min_gap=0) == ((0, 1), (2, 3))
 
 
+def test_segment_bursts_trailing_silence_is_excluded() -> None:
+    # A quiet tail of at most min_gap samples must not be absorbed into the
+    # final burst's half-open range.
+    envelope = np.array([1.0, 0.0], dtype=np.float64)
+    assert segment_bursts(envelope, 0.5, min_gap=0) == ((0, 1),)
+    assert segment_bursts(envelope, 0.5, min_gap=1) == ((0, 1),)
+    # A tail longer than min_gap closes the burst before the end of the array.
+    longer_tail = np.array([1.0, 0.0, 0.0], dtype=np.float64)
+    assert segment_bursts(longer_tail, 0.5, min_gap=1) == ((0, 1),)
+    # The invariant holds for every returned range when no gaps are merged.
+    for start, end in segment_bursts(longer_tail, 0.5, min_gap=1):
+        assert bool(np.all(longer_tail[start:end] > 0.5))
+
+
 def test_segment_bursts_burst_covers_interception() -> None:
     from from_russia_with_love.sigint import intercept_channel
 

@@ -1,8 +1,9 @@
 """Generate the manuscript {{TOKEN}} map for the LURES package.
 
-Writes ``output/data/manuscript_variables.json`` (regenerable; output/ is
-git-ignored) and renders the lure-surface figure. Strict by default: any
-unresolved token is a failure.
+Writes ``output/data/manuscript_variables.json``, the token-resolved manuscript
+sections under ``output/manuscript/`` and the figures (all regenerable;
+``output/`` is git-ignored). Strict by default: any unresolved token is a
+failure.
 """
 
 from __future__ import annotations
@@ -18,6 +19,8 @@ if str(SRC) not in sys.path:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from bond_api.manuscript_variables import resolve_manuscript_tree
+
     from from_russia_with_love.figures.lure_surface import plot_lure_surface
     from from_russia_with_love.figures.tdoa_geometry import plot_tdoa_geometry
     from from_russia_with_love.manuscript_variables import generate_variables
@@ -32,10 +35,16 @@ def main(argv: list[str] | None = None) -> int:
     tokens_path = out_dir / "manuscript_variables.json"
     with tokens_path.open("w", encoding="utf-8") as handle:
         json.dump(variables, handle, indent=2, sort_keys=True)
+    manuscript_out, resolved = resolve_manuscript_tree(
+        {key: str(value) for key, value in variables.items()},
+        manuscript_dir=PROJECT_ROOT / "docs" / "manuscript",
+        output_dir=PROJECT_ROOT / "output" / "manuscript",
+    )
     plot_lure_surface(fig_dir / "lure_surface.png")
     plot_tdoa_geometry(fig_dir / "tdoa_geometry.png")
 
     print(f"wrote {len(variables)} manuscript tokens -> {tokens_path}")
+    print(f"manuscript -> {manuscript_out} ({len(resolved)} sections)")
     print(f"figures -> {fig_dir / 'lure_surface.png'}, {fig_dir / 'tdoa_geometry.png'}")
     return 0
 

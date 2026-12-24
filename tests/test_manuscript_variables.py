@@ -335,7 +335,9 @@ _MISATTRIBUTION_PATTERNS = (
 _CATCHED_PHRASINGS = {
     r"following the estimator of Chan": "following the estimator of Chan",
     r"geolocation \(Chan (&|and) Ho": "geolocation (Chan & Ho 1994)",
-    r"\(Chan (&|and) Ho 1994 hyperbolic location\)": "(Chan & Ho 1994 hyperbolic location)",
+    r"\(Chan (&|and) Ho 1994 hyperbolic location\)": (
+        "(Chan & Ho 1994 hyperbolic location)"
+    ),
     r"hyperbolation \(@chan1994hyperbolic\)": "hyperbolation (@chan1994hyperbolic)",
 }
 

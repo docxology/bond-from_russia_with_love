@@ -79,5 +79,9 @@ def test_generate_manuscript_variables() -> None:
     assert result.returncode == 0, result.stderr
     output = PROJECT_ROOT / "output" / "data" / "manuscript_variables.json"
     figure = PROJECT_ROOT / "output" / "figures" / "lure_surface.png"
+    manuscript_dir = PROJECT_ROOT / "output" / "manuscript"
     assert output.exists() and output.stat().st_size > 0
     assert figure.exists() and figure.stat().st_size > 0
+    sections = sorted(manuscript_dir.glob("[0-9][0-9]_*.md"))
+    assert len(sections) == 9
+    assert all("{{" not in section.read_text(encoding="utf-8") for section in sections)
