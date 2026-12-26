@@ -159,3 +159,7 @@ The frozen protocol lives in `vendor/bond-api/` — a copy of the `bond-api`
 repository carried in this tree and wired as a local path dependency in
 `pyproject.toml`. `scripts/vendor.py --check` re-verifies every copied file
 offline, so the copy cannot drift without failing the gate.
+
+## License
+
+Released under the MIT License ([`LICENSE`](LICENSE)).
