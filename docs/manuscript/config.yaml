@@ -63,3 +63,7 @@ llm:
     enabled: false
   translations:
     enabled: false
+files:
+  - repository_overview.md
+  - 02_methodology.md
+  - 99_references.md
