@@ -43,7 +43,7 @@ REQUIRED = (
     "sha256",
 )
 #: The project metadata a `directory` source is resolved from, at the copy's root.
-METADATA_FILES = ("pyproject.toml", "LICENSE", "README.md")
+METADATA_FILES = ("pyproject.toml", "LICENSE", "README.md", "TODO.md")
 
 
 def default_module_path(distribution: str) -> str:
