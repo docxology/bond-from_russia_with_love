@@ -6,6 +6,11 @@ All notable changes to `bond-from_russia_with_love` are documented here. The for
 
 ## [Unreleased]
 
+### Fixed
+
+- `MissionOutcome.results["allocated_targets"]` now counts selected targets.
+  The cost of a selection can exceed its target count.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

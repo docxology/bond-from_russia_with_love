@@ -254,7 +254,7 @@ class MissionProvider:  # noqa: N801 — class name is fixed by the discovery co
             "outputs": tuple(step.name for step in plan.steps),
             "bite_probability": campaign["bite_probability"],
             "final_stage": campaign["final_stage"],
-            "allocated_targets": allocation.budget_used,
+            "allocated_targets": len(allocation.chosen),
             "allocation_value": allocation.expected_value,
             "greedy_value": greedy.expected_value,
             "recovered_plaintext": channel["recovered_plaintext"],

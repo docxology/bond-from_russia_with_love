@@ -171,6 +171,9 @@ def test_mission_execute_agrees_with_manuscript_variables() -> None:
 
     assert v["LURES_BITE_PROBABILITY"] == f"{r['bite_probability']:.3f}"
     assert v["LURES_FINAL_STAGE"] == str(r["final_stage"])
+    # The canonical selection includes a target that costs two budget units.
+    assert v["LURES_ALLOC_COUNT"] != v["LURES_ALLOC_CHOSEN"]
+    assert r["allocated_targets"] == v["LURES_ALLOC_COUNT"]
     assert v["LURES_ALLOC_VALUE"] == f"{r['allocation_value']:.3f}"
     assert v["LURES_GREEDY_VALUE"] == f"{r['greedy_value']:.3f}"
     assert v["LURES_RECOVERED_EXACT"] == str(bool(r["recovered_exact"]))
